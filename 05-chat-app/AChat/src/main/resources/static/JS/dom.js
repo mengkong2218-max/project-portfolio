@@ -1,10 +1,18 @@
 export class Dom {
+
     static createElement(element) {
         if (element === null || element === undefined) {
             console.log(`${element} was not found and won't created`);
             return;
         }
         return document.createElement(element);
+    }
+
+    static createElementWithClass(element, className) {
+        const ele = Dom.createElement(element);
+        if (className === null || className === undefined) return ele;
+        ele.className = className;
+        return ele;
     }
 
     static createImage(src, alt) {
@@ -29,5 +37,31 @@ export class Dom {
         btn.ariaLabel = btnAriaLabel;
         btn.textContent = text;
         return btn;
+    }
+
+    static createBubbleMessageUi(classAction, message) {
+        if (classAction !== "sent" && classAction !== "received" ) {
+            alert("Unable to perform ClassAction.");
+            console.log(`Undefined Class Action: ${classAction} was not the right type.`);
+            return;
+        }
+        const li = Dom.createElementWithClass("li", `message ${classAction}`);
+        const bubble = Dom.createElementWithClass("div", "bubble");
+        bubble.tabIndex = "0";
+        const messageText = Dom.createElementWithClass("p", "message-text");
+        messageText.textContent = message;
+
+        const timeISO = this.#getDateTimeISO();
+        const messageTime = Dom.createElementWithClass("time", "message-time");
+        messageTime.setAttribute("datetime", timeISO.slice(0, 16));
+        messageTime.textContent = timeISO.slice(11, 16);
+
+        bubble.append(messageText, messageTime);
+        li.append(bubble);
+        return li;
+    }
+
+    static #getDateTimeISO() {
+        return new Date().toISOString();
     }
 }
