@@ -429,4 +429,43 @@ button, input { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
+}.composer { flex-wrap: wrap; }   /* lets the switcher take its own row */
+
+#message-option-switcher {
+  flex: 0 0 100%;                /* row above input + send button */
+  display: flex;
+  gap: .25rem;
+  padding: .25rem;
+  border-radius: 999px;
+  background: var(--composer-input-bg);
+  border: 1px solid var(--border);
+}
+
+#message-option-switcher input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#message-option-switcher label {
+  flex: 1;                       /* two equal halves */
+  text-align: center;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+#message-option-switcher input:checked + label {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, .12);
+}
+
+#message-option-switcher input:focus-visible + label {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }

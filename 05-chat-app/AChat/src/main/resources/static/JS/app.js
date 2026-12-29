@@ -1,8 +1,8 @@
 import {Dom} from "./dom.js";
 
+// <!-- ===== Top bar ===== -->
 const chatHeader = document.getElementById("have-chat-header-class");
 
-// <!-- ===== Top bar ===== -->
 function chatHeaderProfile(srcImg, username) {
     const divClass = Dom.createElement("div");
     divClass.className = "avatar";
@@ -16,25 +16,50 @@ function chatHeaderProfile(srcImg, username) {
 
 
 // <!-- ===== Composer ===== -->
-const sendBtn = document.querySelector(".send-btn");
-
-function sendMessage() {
+async function sendMessage(messageOption) {
     const textMessage = document.getElementById("message-input");
     if (textMessage.value.trim() === "") {
-        alert("Error Message Input");
         return;
     }
-    const msg = Dom.createBubbleMessageUi("sent", textMessage.value.trim());
+    const msgInfo = {
+        "type": messageOption,
+        "message": textMessage.value.trim(),
+        "date": Dom.getDateTimeISO()
+    }
+    try {
+        const postResponse = await fetch("/api/sent-message", {
+            method: "POST",
+            headers: {
+                "content-type": "application/json"
+            }, body: JSON.stringify(msgInfo)
+        });
+        if (!postResponse.ok) {
+            alert("Something went wrong.");
+            return;
+        }
+
+    } catch (error) {
+        console.log(error);
+    }
+    const msg = Dom.createBubbleMessageUi(messageOption, textMessage.value.trim(), msgInfo["date"]);
     const chatMessages = document.querySelector(".messages");
     chatMessages.append(msg);
+    msg.scrollIntoView({
+        behavior: "auto",
+        block: "end"
+    });
     textMessage.value = "";
 }
 
 // Main (Where the code run):
 chatHeaderProfile("https://imgs.search.brave.com/pb_MNlTQAIIg04nBbgrfJmq6tn7SnVMxf-tgLIfPeyg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9sdWZm/eXBmcC5jb20vd3At/Y29udGVudC91cGxv/YWRzLzIwMjYvMDQv/YmxlYWNoLXBmcC1h/ZXN0aGV0aWMtMS0x/LndlYnA", "Ichigo Kurosaki");
-sendBtn.addEventListener("click", () => {
+
+const formComposer = document.getElementById("composer");
+formComposer.addEventListener("submit", (event) => {
+    event.preventDefault();
     try {
-        sendMessage();
+        const messageOption = formComposer.elements["message-option"].value;
+        sendMessage(messageOption);
     } catch (error) {
         console.log(error);
     }

@@ -34,7 +34,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -47,7 +46,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -60,7 +58,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -73,7 +70,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -86,7 +82,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -99,7 +94,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -112,7 +106,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -125,7 +118,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -138,7 +130,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -151,7 +142,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -164,7 +154,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -177,7 +166,6 @@
                 </div>
                 <div class="message-actions" role="group" aria-label="Message actions">
                     <button type="button" class="action-btn" aria-label="Edit message">Edit</button>
-                    <button type="button" class="action-btn" aria-label="Change message">Change</button>
                     <button type="button" class="action-btn action-btn--danger" aria-label="Delete message">Delete
                     </button>
                 </div>
@@ -187,25 +175,28 @@
     </main>
 
     <!-- ===== Composer ===== -->
-    <footer class="composer">
+    <form class="composer" id="composer">
+        <div id="message-option-switcher" role="radiogroup" aria-label="Message direction">
+            <input id="send-message" type="radio" name="message-option" value="sent" checked>
+            <label for="send-message">Sent</label>
+
+            <input id="receive-message" type="radio" name="message-option" value="received">
+            <label for="receive-message">Received</label>
+        </div>
         <label class="sr-only" for="message-input">Type a message</label>
         <input id="message-input" class="composer-input" type="text"
                placeholder="Message" autocomplete="off">
 
-        <button type="button" class="send-btn" aria-label="Send message">
+        <button type="submit" class="send-btn" aria-label="Send message">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M22 2 11 13"/>
                 <path d="M22 2 15 22 11 13 2 9Z"/>
             </svg>
         </button>
-    </footer>
-
+    </form>
 </div>
 <script type="module" src="../JS/app.js">
-</script>
-<script>
-    console.log("I am in HTML-JavaScript Code, Not the actually JavaScript Code.");
 </script>
 </body>
 </html>

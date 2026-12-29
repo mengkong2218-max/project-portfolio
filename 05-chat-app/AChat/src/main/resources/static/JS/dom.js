@@ -1,8 +1,8 @@
 export class Dom {
 
     static createElement(element) {
-        if (element === null || element === undefined) {
-            console.log(`${element} was not found and won't created`);
+        if (!element) {
+            console.log(`Can not create this element: ${element}`);
             return;
         }
         return document.createElement(element);
@@ -10,6 +10,10 @@ export class Dom {
 
     static createElementWithClass(element, className) {
         const ele = Dom.createElement(element);
+        if (!ele) {
+            console.log(`Can not create this element: ${ele}`);
+            return;
+        }
         if (className === null || className === undefined) return ele;
         ele.className = className;
         return ele;
@@ -34,34 +38,54 @@ export class Dom {
         btn.type = btnType;
         btn.className = btnClass;
         btn.setAttribute("aria-label", btnAriaLabel);
-        btn.ariaLabel = btnAriaLabel;
         btn.textContent = text;
         return btn;
     }
 
-    static createBubbleMessageUi(classAction, message) {
-        if (classAction !== "sent" && classAction !== "received" ) {
+    static createBubbleMessageUi(classAction, message, date) {
+        if (classAction !== "sent" && classAction !== "received") {
             alert("Unable to perform ClassAction.");
             console.log(`Undefined Class Action: ${classAction} was not the right type.`);
             return;
         }
+        const bubble = this.#createChatBubble(message, date);
+        const messageAction = this.#createModifyButton();
         const li = Dom.createElementWithClass("li", `message ${classAction}`);
+        li.append(bubble, messageAction);
+        return li;
+    }
+
+    static #createChatBubble(message, date) {
         const bubble = Dom.createElementWithClass("div", "bubble");
         bubble.tabIndex = "0";
         const messageText = Dom.createElementWithClass("p", "message-text");
         messageText.textContent = message;
-
-        const timeISO = this.#getDateTimeISO();
         const messageTime = Dom.createElementWithClass("time", "message-time");
-        messageTime.setAttribute("datetime", timeISO.slice(0, 16));
-        messageTime.textContent = timeISO.slice(11, 16);
-
+        messageTime.setAttribute("datetime", date);
+        messageTime.textContent = this.#getDateLocalTime();
         bubble.append(messageText, messageTime);
-        li.append(bubble);
-        return li;
+        return bubble;
     }
 
-    static #getDateTimeISO() {
+    static #createModifyButton() {
+        const editBtn = Dom.createActionButton("button", "action-btn", "Edit message", "Edit");
+        const delBtn = Dom.createActionButton("button", "action-btn action-btn--danger", "Delete message", "Delete");
+
+        const messageActions = Dom.createElementWithClass("div", "message-actions");
+        messageActions.role = "group";
+        messageActions.setAttribute("aria-label", "Message actions");
+        messageActions.append(editBtn, delBtn);
+        return messageActions;
+    }
+
+    static getDateTimeISO() {
         return new Date().toISOString();
+    }
+
+    static #getDateLocalTime() {
+        return new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
     }
 }
