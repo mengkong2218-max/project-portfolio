@@ -62,7 +62,7 @@ export class Dom {
         messageText.textContent = message;
         const messageTime = Dom.createElementWithClass("time", "message-time");
         messageTime.setAttribute("datetime", date);
-        messageTime.textContent = this.#getDateLocalTime();
+        messageTime.textContent = this.#getDateLocalTime(date);
         bubble.append(messageText, messageTime);
         return bubble;
     }
@@ -78,12 +78,8 @@ export class Dom {
         return messageActions;
     }
 
-    static getDateTimeISO() {
-        return new Date().toISOString();
-    }
-
-    static #getDateLocalTime() {
-        return new Date().toLocaleTimeString([], {
+    static #getDateLocalTime(ISODate) {
+        return new Date(ISODate).toLocaleTimeString([], {
             hour: "2-digit",
             minute: "2-digit"
         });

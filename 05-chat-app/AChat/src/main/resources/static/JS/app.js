@@ -23,8 +23,7 @@ async function sendMessage(messageOption) {
     }
     const msgInfo = {
         "type": messageOption,
-        "message": textMessage.value.trim(),
-        "date": Dom.getDateTimeISO()
+        "message": textMessage.value.trim()
     }
     try {
         const postResponse = await fetch("/api/sent-message", {
@@ -37,18 +36,19 @@ async function sendMessage(messageOption) {
             alert("Something went wrong.");
             return;
         }
+        const savedMessage = await postResponse.json();
 
+        const msg = Dom.createBubbleMessageUi(messageOption, textMessage.value.trim(), savedMessage.date);
+        const chatMessages = document.querySelector(".messages");
+        chatMessages.append(msg);
+        msg.scrollIntoView({
+            behavior: "auto",
+            block: "end"
+        });
+        textMessage.value = "";
     } catch (error) {
         console.log(error);
     }
-    const msg = Dom.createBubbleMessageUi(messageOption, textMessage.value.trim(), msgInfo["date"]);
-    const chatMessages = document.querySelector(".messages");
-    chatMessages.append(msg);
-    msg.scrollIntoView({
-        behavior: "auto",
-        block: "end"
-    });
-    textMessage.value = "";
 }
 
 // Main (Where the code run):
