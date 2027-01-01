@@ -1,5 +1,32 @@
 import {Dom} from "./dom.js";
 
+async function loadMessages() {
+    try {
+        const res = await fetch("/api/load-message");
+        if (!res.ok) {
+            alert("Couldn't load the message");
+            return;
+        }
+
+        const messages = await res.json();
+        const chatMessages = document.querySelector(".messages");
+        let lastBubble = null;
+
+        for (const item of messages) {
+            const bubble = Dom.createBubbleMessageUi(item.type, item.message, item.date);
+            chatMessages.append(bubble);
+            lastBubble = bubble;
+        }
+
+        lastBubble?.scrollIntoView({
+            behavior: "auto",
+            block: "end",
+        });
+    } catch (error) {
+        alert("Check the Console");
+        console.error(error);
+    }
+}
 // <!-- ===== Top bar ===== -->
 const chatHeader = document.getElementById("have-chat-header-class");
 
@@ -33,6 +60,10 @@ async function sendMessage(messageOption) {
             }, body: JSON.stringify(msgInfo)
         });
         if (!postResponse.ok) {
+            if (postResponse.status === 400) {
+                alert("Bad Request!!!");
+                return;
+            }
             alert("Something went wrong.");
             return;
         }
@@ -63,4 +94,8 @@ formComposer.addEventListener("submit", (event) => {
     } catch (error) {
         console.log(error);
     }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadMessages();
 });

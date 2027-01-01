@@ -1,14 +1,15 @@
 package com.d4c.achat.Controller;
 
 import com.d4c.achat.components.Message;
-import com.d4c.achat.records.MessageRecord;
+import com.d4c.achat.records.GetMessageRecord;
+import com.d4c.achat.records.SentMessageRecord;
 import com.d4c.achat.services.MsgsManager;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
@@ -21,9 +22,14 @@ public class MessageControl {
     }
 
     @PostMapping("/sent-message")
-    public ResponseEntity<?> sendMessage(@Valid @RequestBody MessageRecord message) {
+    public ResponseEntity<?> sendMessage(@Valid @RequestBody SentMessageRecord message) {
         Message msg = this.msgsManager.addNewMessage(message);
-        if (msg == null) ResponseEntity.badRequest().build();
+        if (msg == null) return ResponseEntity.badRequest().build();
         return ResponseEntity.ok(msg);
+    }
+
+    @GetMapping("/load-message")
+    public ResponseEntity<List<GetMessageRecord>> loadMessage() {
+        return ResponseEntity.ok(msgsManager.loadAllMessage());
     }
 }
